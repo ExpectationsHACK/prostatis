@@ -7,8 +7,8 @@ import { SlowHint } from "./slow-hint";
  */
 
 /** One placeholder block. Size and shape come from className. */
-export function Bone({ className = "" }: { className?: string }) {
-  return <span aria-hidden className={"block bg-faint/35 motion-safe:animate-pulse " + className} />;
+export function Bone({ className = "", style }: { className?: string; style?: React.CSSProperties }) {
+  return <span aria-hidden style={style} className={"block bg-faint/35 motion-safe:animate-pulse " + className} />;
 }
 
 /** A few lines of placeholder text; the last line is shorter, like a real paragraph. */
@@ -222,6 +222,43 @@ export function AccountSkeleton() {
           <Bone key={i} className="h-12 w-full" />
         ))}
       </div>
+    </Loading>
+  );
+}
+
+/** The enroll (checkout) page: logo and title, the track switcher, then the plan card and pay button. */
+export function CheckoutSkeleton() {
+  return (
+    <Loading label="Loading checkout" className="mx-auto max-w-[480px] px-4 py-12 sm:py-14">
+      <div className="flex flex-col items-center">
+        <Bone className="size-11" />
+        <Bone className="mt-5 h-8 w-64 max-w-full sm:h-11 sm:w-80" />
+        <Bone className="mt-2.5 h-3.5 w-48" />
+      </div>
+      <div className="mt-8 grid grid-cols-2 gap-2">
+        <Bone className="h-[42px] w-full" />
+        <Bone className="h-[42px] w-full" />
+      </div>
+      <div className="ink-block mt-4 bg-card p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-3">
+          <Bone className="h-6 w-32 sm:h-7" />
+          <div className="flex flex-col items-end">
+            <Bone className="h-7 w-24 sm:h-8" />
+            <Bone className="mt-1.5 h-3 w-40" />
+          </div>
+        </div>
+        <div className="mt-5 space-y-3 border-t border-line pt-5">
+          {[92, 78, 85, 70, 88].map((w, i) => (
+            <div key={i} className="flex items-center gap-2.5">
+              <Bone className="size-[18px] shrink-0 rounded-full" />
+              <Bone className="h-3.5" style={{ width: `${w}%` }} />
+            </div>
+          ))}
+        </div>
+        <Bone className="mt-6 h-12 w-full" />
+        <Bone className="mx-auto mt-3 h-3 w-4/5" />
+      </div>
+      <Bone className="mx-auto mt-4 h-3 w-60" />
     </Loading>
   );
 }
