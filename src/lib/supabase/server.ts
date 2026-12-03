@@ -35,11 +35,15 @@ export async function getCurrentUser() {
   if (error || !data?.claims?.sub) return null;
   const c = data.claims;
   const meta = (c.user_metadata as Record<string, unknown> | undefined) ?? {};
+  const app = (c.app_metadata as Record<string, unknown> | undefined) ?? {};
   return {
     id: c.sub,
     email: (c.email as string | undefined) ?? "",
     // Display-only fields from signup; never use these for authorization.
     name: typeof meta.name === "string" && meta.name.trim() ? meta.name : typeof meta.full_name === "string" ? meta.full_name : "",
     whatsapp: typeof meta.whatsapp === "string" ? meta.whatsapp : "",
+    // Set only by the server (app metadata, written with the secret key) once the student has done
+    // the community step that opens the free lessons. See src/lib/community.ts.
+    joined: typeof app.community_joined_at === "string",
   };
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { authEmail, esc, layout, mdToEmailHtml, mdToText, newsletterEmail, welcomeEmail } from "./email-templates";
+import { authEmail, esc, freeLessonsDoneEmail, layout, mdToEmailHtml, mdToText, newsletterEmail, welcomeEmail } from "./email-templates";
 
 describe("email templates", () => {
   it("escapes HTML so subscribers' content can't inject markup", () => {
@@ -50,5 +50,18 @@ describe("email templates", () => {
     const html = layout({ preheader: "Peek", heading: "Hi", bodyHtml: "<p>x</p>" });
     expect(html).toContain("display:none");
     expect(html).toContain('role="presentation"');
+  });
+
+  it("follows up a finished free course with both tracks, a link to choose, and no prices or income claims", () => {
+    const e = freeLessonsDoneEmail("Ada <Obi>");
+    expect(e.subject).toContain("free lessons");
+    expect(e.html).toContain("Hi Ada");
+    expect(e.html).not.toContain("<Obi>");
+    expect(e.html).toContain("/dashboard#tracks");
+    for (const x of [e.html, e.text]) {
+      expect(x).toContain("Fast Track");
+      expect(x).toContain("Main Track");
+      expect(x).not.toMatch(/[$₦]\s?\d|earn ₦|guarantee/i);
+    }
   });
 });

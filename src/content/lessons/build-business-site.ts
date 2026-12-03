@@ -158,6 +158,18 @@ const lesson: Lesson = {
           meaning: "A code that tells Web3Forms which owner a form belongs to. It's **designed to sit in your page** where anyone can see it: it only lets visitors send messages to the owner. (Other keys you'll meet on Lesson 9 are private and must never go in a page.)",
         },
         {
+          t: "explainer",
+          explainer: "form-to-inbox",
+          title: "Where a contact form's message goes after the customer taps Send",
+          steps: [
+            "A customer fills in the contact form on Bisi's site and taps **Send**.",
+            "A web page can't send email by itself, so it passes the message to a **form service**, Web3Forms, with your **access key** attached.",
+            "The access key tells the form service whose inbox the message belongs to. With the wrong key, nothing is delivered.",
+            "Within a minute or two the message lands in Bisi's email (check Spam the first time), and the customer sees a thank-you message.",
+            "Robots that fill in forms also tick a hidden box called `botcheck` that people never see, so their junk is blocked.",
+          ],
+        },
+        {
           t: "steps",
           items: [
             { title: "Get the access key", detail: "Go to `web3forms.com` and find **Create your Access Key**. Type the **owner's** email address (so messages reach them) and submit." },

@@ -65,6 +65,18 @@ const lesson: Lesson = {
           meaning: "To put a website's files onto the hosting so the public can open them. People also say **publish** or **go live**.",
         },
         {
+          t: "explainer",
+          explainer: "page-layers",
+          title: "How a web page is made, from one file to a page anyone can open",
+          steps: [
+            "You ask the AI for Bisi's home page, and it writes everything into one file, `index.html`, inside a folder on your laptop.",
+            "**HTML** is the structure: a heading, a sentence, a photo and a link. On its own it looks plain, like a page from the 1990s.",
+            "**CSS** is the look. The same parts get Bisi's colours, fonts, spacing and a proper button, without changing the structure.",
+            "To share it, you **deploy**: a copy of the folder goes to the hosting, which keeps it open day and night.",
+            "Now anyone can open it at its web address, on a phone or a laptop. Every change you make later goes live the same way.",
+          ],
+        },
+        {
           t: "sketch",
           sketch: { layout: "flow", nodes: [{ draw: "house", label: "your laptop: only you see it" }, { draw: "shop", label: "hosting: open day and night", hot: true }, { draw: "signpost", label: "the web address" }, { draw: "people", label: "customers anywhere" }], arrows: ["deploy", "found at", "open it"] },
           caption: "The whole journey of a website: files on your laptop, deployed to hosting that never closes, found at a web address, opened by customers anywhere on their phones.",

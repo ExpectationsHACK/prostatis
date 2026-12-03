@@ -11,7 +11,7 @@ import { site } from "@/lib/site";
 import { adminConfigured, createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { supabaseConfigured } from "@/lib/supabase/env";
-import { checkEmail, fixFields, validateNewPassword, validateSignup, type FieldErrors } from "@/lib/form-validation";
+import { checkEmail, fixFields, normaliseWhatsapp, validateNewPassword, validateSignup, type FieldErrors } from "@/lib/form-validation";
 
 /**
  * Whether an account exists for this email, via the service-only `email_registered` SQL
@@ -44,13 +44,6 @@ export type AuthState = { error?: string; message?: string; fields?: FieldErrors
 
 /** Only allow paths on this site as post-login destinations. */
 const safeNext = (v: FormDataEntryValue | null) => safePath(v);
-
-function normaliseWhatsapp(raw: string) {
-  const digits = raw.replace(/[^\d+]/g, "");
-  if (/^0\d{10}$/.test(digits)) return "+234" + digits.slice(1);
-  if (/^234\d{10}$/.test(digits)) return "+" + digits;
-  return digits;
-}
 
 function callbackUrl(next: string) {
   return `${site.url}/auth/callback?next=${encodeURIComponent(next)}`;

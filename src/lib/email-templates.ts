@@ -114,6 +114,36 @@ export function newsletterEmail(issue: { subject: string; preheader: string; bod
   };
 }
 
+/**
+ * Sent once, right after a free student finishes the last free lesson: what they've done and what
+ * each track adds. No prices (they depend on the reader's country) and no income promises.
+ */
+export function freeLessonsDoneEmail(name: string): Email {
+  const hi = name ? `Hi ${esc(name.split(" ")[0])},` : "Hi,";
+  const url = `${site.url}/dashboard#tracks`;
+  const body =
+    p(`${hi} you finished all 3 free lessons. You built a page for a real business, an AI assistant that answers customers and passes hard questions to the owner, and a list of 10 businesses to approach. That's a real start.`) +
+    p("<strong>Here's what you unlock next:</strong>") +
+    p("<strong>Fast Track, 14 lessons.</strong> The full five-page business website, landing pages, bookings with deposits, an online store, a web app with logins, getting found on Google, your portfolio, and how to price, pitch, deliver and get paid.") +
+    p("<strong>Main Track, 26 lessons.</strong> Everything in the Fast Track, plus full SEO, automations, AI agents on WhatsApp and websites, and a system for finding and winning clients.") +
+    p("Pay once and keep lifetime access. Your progress and XP carry over.");
+  return {
+    subject: "You finished the free lessons. Here's what you unlock next",
+    html: layout({ preheader: "Your page, your assistant and your list of 10. Here's the next step.", heading: "You finished the free lessons", bodyHtml: body, cta: { label: "Choose your track", url }, afterHtml: "Questions first? Ask in the Stynark WhatsApp community, or reply to this email." }),
+    text: `You finished the free lessons
+
+${name ? `Hi ${name.split(" ")[0]},` : "Hi,"} you finished all 3 free lessons: a page for a real business, an AI assistant and a list of 10 businesses to approach.
+
+Fast Track, 14 lessons: the full business website, landing pages, bookings, an online store, a web app, Google, your portfolio, and how to price, pitch, deliver and get paid.
+
+Main Track, 26 lessons: everything in the Fast Track plus full SEO, automations, AI agents on WhatsApp and websites, and a system for winning clients.
+
+Pay once, keep lifetime access. Your progress carries over.
+
+Choose your track: ${url}`,
+  };
+}
+
 /* ---------- Markdown for emails (safe: everything is escaped first) ---------- */
 const safeHref = (u: string) => (/^(https?:|mailto:)/i.test(u) ? u : u.startsWith("/") ? `${site.url}${u}` : null);
 

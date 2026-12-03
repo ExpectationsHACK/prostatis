@@ -32,6 +32,18 @@ const lesson: Lesson = {
           like: "a receptionist walking you to the manager and explaining your problem, instead of telling you to go and queue again.",
           meaning: "Passing a conversation from the AI to a real person, smoothly, with a short summary, so the customer never has to repeat themselves.",
         },
+        {
+          t: "explainer",
+          explainer: "agent-loop",
+          title: "How a good AI agent answers, and when it hands over to a person",
+          steps: [
+            "A customer asks Bisi's **AI agent** in the chat how much a skirt and blouse set costs.",
+            "The agent looks for the answer in the **knowledge base**: the prices, hours and policies Bisi wrote down.",
+            "It answers from what it found, in Bisi's friendly tone, and offers the next step: booking a fitting.",
+            "Then a question the knowledge base can't answer. A good agent doesn't guess.",
+            "It passes the chat to Bisi with a short summary. That **handoff** means the customer never gets a made-up answer.",
+          ],
+        },
         { t: "figure", figure: { diagram: "agent-loop", caption: "The customer asks; the assistant uses its rules and facts to answer, take an action, or hand over to a person." } },
         { t: "list", items: ["**Instructions**: the assistant's job description and rules.", "**Knowledge base**: the facts it may use: prices, hours, policies, answers.", "**Tools**: actions it can take, like sending the booking link.", "**Handoff**: when and how it passes the chat to a real person."] },
         {

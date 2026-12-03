@@ -104,6 +104,18 @@ const lesson: Lesson = {
           like: "the waiters at an owambe bringing each tray as guests reach their table, instead of dumping all the food at the gate at once.",
           meaning: "Waiting to download a photo until the visitor is about to scroll to it, instead of loading everything at once. The first screen appears much faster.",
         },
+        {
+          t: "explainer",
+          explainer: "responsive",
+          title: "One website for every screen, with photos that load only when they're needed",
+          steps: [
+            "On a laptop, Bisi's services sit side by side in three columns, with plenty of room.",
+            "On a tablet, the same page rearranges itself into two columns. Nothing is cut off and nothing is tiny. That's **responsive design**.",
+            "On a phone, everything stacks into one column, with a big button that's easy to tap with a thumb.",
+            "With **lazy loading**, photos further down the page only download when the customer scrolls near them.",
+            "The first screen appears quickly and the **page weight** drops, which saves customers' data and time on a slow network.",
+          ],
+        },
         { t: "prompt", title: "Speed fixes", text: "Our mobile PageSpeed score is [score]. The top suggestions are: [paste them]. Fix these in order of impact, in plain HTML and CSS: add loading=\"lazy\" to every image below the first screen; give every image its width and height so nothing jumps while loading; keep only the two Google Fonts in the brief with display=swap; remove anything not used. Tell me in plain English what you changed and why." },
         {
           t: "scenario",

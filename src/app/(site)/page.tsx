@@ -7,6 +7,7 @@ import { personas } from "@/components/nav-data";
 import { PlanCard } from "@/components/plan-card";
 import { btn, size } from "@/components/ui";
 import { fastTrack, mainTrack } from "@/lib/curriculum";
+import { FREE_START } from "@/lib/free-start";
 import { plans } from "@/lib/site";
 import { cycle, hueClass, type Hue } from "@/lib/hues";
 import { Eyebrow } from "@/components/eyebrow";
@@ -49,6 +50,7 @@ const faqs = [
   { q: "Do I need a powerful laptop?", a: "No. Antigravity runs best on Windows 10 or 11 (64-bit) or a recent Mac, and any laptop with a modern browser can follow the free backup way. You can read lessons on your phone, but you build on a laptop." },
   { q: "How soon can I start earning?", a: "The Fast Track has you pricing your work and pitching real businesses in week two, with the scripts, proposal and portfolio to do it. How fast you land a client depends on how many businesses you reach, so we won't promise a date or an amount." },
   { q: "What's the difference between the Fast Track and the Main Track?", a: "The Fast Track (14 lessons) takes you from zero to building and selling websites. The Main Track (26 lessons) includes all of it and adds full SEO, automation, AI agents and lead generation, so you can sell monthly services, not just one-off websites." },
+  { q: "Can I try it before I pay?", a: "Yes. Create a free account, join the WhatsApp community and take 3 free lessons: how websites work (you build a page for a real business), AI agents and automation (you build your first business assistant), and how people earn from these skills (you list 10 businesses to approach). Every track lesson stays locked until you enroll, and your progress carries over." },
   { q: "Is it a subscription?", a: "No. You pay once per track and keep lifetime access, so you can learn at your own pace and come back to any lesson whenever you need it." },
   { q: "Do I get a certificate?", a: "Yes. Pass every lesson and the final assessment to get a certificate of completion: download it, receive a copy by email, and share its public proof page so clients can check it's real." },
   { q: "Can I start with the Fast Track and upgrade later?", a: "Yes. Everything in the Fast Track is part of the Main Track, so nothing you learn is wasted." },
@@ -155,8 +157,8 @@ export default function Home() {
             <Link href="/#tracks" className={`${btn.primary} ${size.lg}`}>
               Enroll Now <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/tracks/fast-track" className={`${btn.secondary} ${size.lg}`}>
-              Start Learning
+            <Link href={FREE_START} className={`${btn.secondary} ${size.lg}`}>
+              Start for free
             </Link>
           </div>
         </div>

@@ -13,7 +13,7 @@ const bits = Array.from({ length: 18 }, (_, i) => ({
  * The payoff moment: a burst of paper confetti plus what was earned. The burst is purely
  * decorative and is skipped for people who prefer reduced motion.
  */
-export function Celebrate({ title, proved, xp, levelUp, badges }: { title: string; proved?: string; xp: number; levelUp?: { level: number; name: string }; badges: { name: string; desc: string }[] }) {
+export function Celebrate({ title, proved, xp, levelUp, badges, free }: { title: string; proved?: string; xp: number; levelUp?: { level: number; name: string }; badges: { name: string; desc: string }[]; free?: { done: number; total: number } }) {
   return (
     <div role="status" className="relative mt-5 overflow-hidden rounded-[12px] border border-edge bg-brand p-5 text-ink">
       <div className="pointer-events-none absolute left-1/2 top-1/2 motion-reduce:hidden" aria-hidden>
@@ -37,6 +37,20 @@ export function Celebrate({ title, proved, xp, levelUp, badges }: { title: strin
           </span>
         ))}
       </div>
+      {free && (
+        // The progress nudge on the free lessons: how far through, and what's left.
+        <div className="mt-4 rounded-[12px] border border-edge bg-paper p-3">
+          <p className="text-[14.5px] font-bold">
+            You&apos;ve completed {free.done} of {free.total} free lessons
+            {free.done >= free.total ? ". Your next step is below." : "."}
+          </p>
+          <div className="mt-2 grid gap-1" style={{ gridTemplateColumns: `repeat(${free.total}, minmax(0, 1fr))` }} aria-hidden>
+            {Array.from({ length: free.total }, (_, i) => (
+              <span key={i} className={"h-2 rounded-full border border-edge " + (i < free.done ? "bg-success" : "bg-card")} />
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }

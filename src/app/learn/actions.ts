@@ -4,8 +4,10 @@ import { after } from "next/server";
 import { getLesson, milestones } from "@/content/lessons";
 import { emailCertificate } from "@/lib/certificate-delivery";
 import { issueCertificate } from "@/lib/certificates";
-import { learnerTrack, requireLearner } from "@/lib/learning/access";
-import type { Track } from "@/lib/curriculum";
+import { canEmailAnyone, sendEmail } from "@/lib/email";
+import { freeLessonsDoneEmail } from "@/lib/email-templates";
+import { freeCourse, freeModule, FREE_SLUG, FREE_TOTAL } from "@/lib/free-course";
+import { learnerTrack, requireFreeStudent, requireLearner } from "@/lib/learning/access";
 import {
   badges,
   certificateId,
@@ -18,6 +20,7 @@ import {
   streaks,
   trackProgress,
   XP,
+  type Badge,
   type Graded,
   type LearnerState,
   type LessonRow,
@@ -38,10 +41,29 @@ export type ActionResult =
       levelUp?: { level: number; name: string };
       /** Badges earned by this action. */
       newBadges: { name: string; desc: string }[];
+      /** On a free lesson: how many of the free lessons are now complete. */
+      free?: { done: number; total: number };
     };
 
+const freeLessons = new Set(freeCourse.modules.map((m) => m.lesson));
+/** A free lesson's own milestone badge: the only badges the free course has. */
+const freeBadges = (s: LearnerState): Badge[] =>
+  milestones.filter((m) => freeLessons.has(m.lesson)).map((m) => ({ id: `m:${m.lesson}`, name: m.name, desc: m.desc, icon: "medal", earned: Boolean(s.lessons[m.lesson]?.completed_at) }));
+
+/**
+ * The lesson an action may grade, checked on the server: the free lessons for anyone who did the
+ * community step, every other lesson only for members whose track includes it.
+ */
 async function open(slug: unknown, day: unknown) {
   if (typeof slug !== "string" || !Number.isInteger(day)) return null;
+  if (slug === FREE_SLUG) {
+    const learner = await requireFreeStudent(`/learn/${slug}/${day}`);
+    const mod = freeModule(day as number);
+    const lesson = mod && getLesson(mod.lesson);
+    if (!mod || !lesson) return null;
+    const store = getStore();
+    return { learner, free: true, badgesOf: freeBadges, lesson, store, state: await store.load(learner.id) };
+  }
   const learner = await requireLearner(`/learn/${slug}/${day}`);
   const track = learnerTrack(learner, slug);
   const mod = track?.modules.find((m) => m.day === day);
@@ -49,19 +71,35 @@ async function open(slug: unknown, day: unknown) {
   if (!track || !mod || !lesson) return null;
   const store = getStore();
   const state = await store.load(learner.id);
-  return { learner, track, mod, lesson, store, state };
+  return { learner, free: false, badgesOf: (s: LearnerState) => badges(track, s, milestones), lesson, store, state };
+}
+
+/**
+ * The follow-up when a free student finishes the last free lesson: one email, right away, with what
+ * each track adds. Sent once (the lesson's XP is awarded once), and never to someone who has paid.
+ */
+function afterFreeCourse(learner: { id: string; email: string; name: string; paid: boolean }, lessonId: string) {
+  if (learner.paid || lessonId !== freeCourse.modules[FREE_TOTAL - 1].lesson) return;
+  productEvent(learner.id, "free_lessons_completed");
+  if (!learner.email || !canEmailAnyone()) return;
+  after(() =>
+    sendEmail({ to: learner.email, ...freeLessonsDoneEmail(learner.name) })
+      .then((r) => r.ok || console.error("free follow-up email", r.error))
+      .catch((e) => console.error("free follow-up email", e)),
+  );
 }
 
 const blank = (lesson_id: string): LessonRow => ({ lesson_id, quiz_best: 0, quiz_total: 0, quiz_passed_at: null, task_done_at: null, completed_at: null });
 
 /** A lesson is complete once its quiz is passed and its practical task is confirmed. */
-async function finish(store: Store, userId: string, row: LessonRow) {
+async function finish(store: Store, userId: string, row: LessonRow, onFirstComplete?: () => void) {
   let gained = 0;
   if (row.quiz_passed_at && row.task_done_at && !row.completed_at) {
     row.completed_at = new Date().toISOString();
     if (await store.award(userId, "lesson", row.lesson_id, XP.lesson)) {
       gained += XP.lesson;
       productEvent(userId, "lesson_completed", { lesson: row.lesson_id, quiz_score: row.quiz_best, quiz_total: row.quiz_total });
+      onFirstComplete?.();
     }
   }
   await store.saveLesson(userId, row);
@@ -69,11 +107,13 @@ async function finish(store: Store, userId: string, row: LessonRow) {
   return gained;
 }
 
-async function summary(store: Store, userId: string, track: Track, before: LearnerState, xpGained: number, completed: boolean, graded?: Graded): Promise<ActionResult> {
+type BadgesOf = (s: LearnerState) => Badge[];
+
+async function summary(store: Store, userId: string, badgesOf: BadgesOf, before: LearnerState, xpGained: number, completed: boolean, graded?: Graded, free = false): Promise<ActionResult> {
   const s: LearnerState = await store.load(userId);
   const was = levelFor(before.xp);
   const now = levelFor(s.xp);
-  const had = new Set(badges(track, before, milestones).filter((b) => b.earned).map((b) => b.id));
+  const had = new Set(badgesOf(before).filter((b) => b.earned).map((b) => b.id));
   return {
     ok: true,
     graded,
@@ -82,9 +122,10 @@ async function summary(store: Store, userId: string, track: Track, before: Learn
     xp: s.xp,
     streak: streaks(s.days).current,
     levelUp: now.level > was.level ? { level: now.level, name: now.name } : undefined,
-    newBadges: badges(track, s, milestones)
+    newBadges: badgesOf(s)
       .filter((b) => b.earned && !had.has(b.id))
       .map(({ name, desc }) => ({ name, desc })),
+    free: free ? { done: trackProgress(freeCourse, s).completed, total: FREE_TOTAL } : undefined,
   };
 }
 
@@ -104,8 +145,8 @@ export async function submitQuiz(slug: string, day: number, answers: number[]): 
     if (g.score === g.total && (await store.award(learner.id, "perfect", lesson.id, XP.perfect))) gained += XP.perfect;
   }
   const wasDone = Boolean(row.completed_at);
-  gained += await finish(store, learner.id, row);
-  return summary(store, learner.id, ctx.track, state, gained, !wasDone && Boolean(row.completed_at), g);
+  gained += await finish(store, learner.id, row, () => ctx.free && afterFreeCourse(learner, lesson.id));
+  return summary(store, learner.id, ctx.badgesOf, state, gained, !wasDone && Boolean(row.completed_at), g, ctx.free);
 }
 
 export async function completeTask(slug: string, day: number): Promise<ActionResult> {
@@ -117,8 +158,8 @@ export async function completeTask(slug: string, day: number): Promise<ActionRes
   row.task_done_at ??= new Date().toISOString();
   let gained = (await store.award(learner.id, "task", lesson.id, XP.task)) ? XP.task : 0;
   const wasDone = Boolean(row.completed_at);
-  gained += await finish(store, learner.id, row);
-  return summary(store, learner.id, ctx.track, state, gained, !wasDone && Boolean(row.completed_at));
+  gained += await finish(store, learner.id, row, () => ctx.free && afterFreeCourse(learner, lesson.id));
+  return summary(store, learner.id, ctx.badgesOf, state, gained, !wasDone && Boolean(row.completed_at), undefined, ctx.free);
 }
 
 export async function submitFinal(slug: string, answers: number[]): Promise<ActionResult> {
@@ -165,5 +206,5 @@ export async function submitFinal(slug: string, answers: number[]): Promise<Acti
   }
   const gained = g.passed && (await store.award(learner.id, "final", track.id, XP.final)) ? XP.final : 0;
   if (gained) productEvent(learner.id, "final_passed", { track: track.id, score: g.score, total: g.total });
-  return summary(store, learner.id, track, state, gained, g.passed, g);
+  return summary(store, learner.id, (s) => badges(track, s, milestones), state, gained, g.passed, g);
 }

@@ -2,8 +2,16 @@ import { Check } from "lucide-react";
 import type { ReactNode } from "react";
 import { AuthArt, type AuthArtKind } from "@/components/art/auth-art";
 import { LogoMark } from "@/components/brand";
+import { FREE_COUNT } from "@/lib/free-start";
 
-const panels: Record<AuthArtKind, { eyebrow: string; title: string; points: string[] }> = {
+type Panel = { eyebrow: string; title: string; points: string[] };
+
+const panels: Record<AuthArtKind | "free", Panel> = {
+  free: {
+    eyebrow: "Start for free",
+    title: `${FREE_COUNT} free lessons. No card needed.`,
+    points: ["Build a page for a real business, on your phone", "Make your first AI assistant for a business", "List 10 businesses you could help, and join the community"],
+  },
   signin: {
     eyebrow: "Welcome back",
     title: "Your next lesson is waiting.",
@@ -22,8 +30,8 @@ const panels: Record<AuthArtKind, { eyebrow: string; title: string; points: stri
 };
 
 /** Sign-in and sign-up layout: the form on one side, an animated story of what's next on the other. */
-export function AuthShell({ title, subtitle, children, art = "signin" }: { title: string; subtitle: string; children: ReactNode; art?: AuthArtKind }) {
-  const p = panels[art];
+export function AuthShell({ title, subtitle, children, art = "signin", panel }: { title: string; subtitle: string; children: ReactNode; art?: AuthArtKind; panel?: "free" }) {
+  const p = panels[panel ?? art];
   return (
     <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 py-12 sm:py-16 lg:grid-cols-[minmax(0,430px)_minmax(0,1fr)] lg:gap-16">
       <div className="mx-auto w-full max-w-[430px]">

@@ -71,7 +71,7 @@ export default async function DashboardLayout({ children }: LayoutProps<"/dashbo
           </div>
         )}
         {/* Dark when the page below already has the orange action; orange only to enroll. */}
-        <Link href={active ? "/learn" : "/#tracks"} className={`${active ? btn.accent : btn.primary} ${size.md} mx-1 mt-5`}>
+        <Link href={active ? "/learn" : "/dashboard#tracks"} className={`${active ? btn.accent : btn.primary} ${size.md} mx-1 mt-5`}>
           {active ? "Start Learning" : "Enroll Now"}
         </Link>
         <div className="mt-auto flex items-center gap-2.5 border-t border-edge px-1 pt-4">

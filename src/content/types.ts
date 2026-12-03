@@ -1,6 +1,7 @@
 import type { ThumbKind } from "@/components/art/product-thumb";
 import type { DiagramKind } from "@/components/art/lesson-diagram";
 import type { Glyph } from "@/components/art/sketch-glyphs";
+import type { ExplainerKind } from "@/components/explainers/kinds";
 
 /** A figure in a lesson: a tool's output, a finished product, or a teaching diagram. */
 export type Figure = ({ tool: string } | { product: ThumbKind } | { diagram: DiagramKind }) & { caption: string };
@@ -43,6 +44,12 @@ export type LessonBlock =
   | { t: "mistakes"; items: { wrong: string; right: string }[] }
   /** A hand-drawn style sketch of the idea. `caption` says in words what it shows. */
   | { t: "sketch"; sketch: Sketch; caption: string }
+  /**
+   * An animated explainer: a drawing of technical objects that plays an idea step by step.
+   * `steps` is one caption per step (as many as the drawing has, see explainers/kinds.ts);
+   * `title` says in a line what it shows. Place it after the jargon boxes its captions use.
+   */
+  | { t: "explainer"; explainer: ExplainerKind; title: string; steps: string[] }
   /** A milestone moment: what the learner just did, what it proves, and the reward waiting. */
   | { t: "win"; title: string; proved: string; cue: string }
   /** Something taught properly in a later lesson: name it, and give the exact steps for now. */

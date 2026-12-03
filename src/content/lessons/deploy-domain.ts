@@ -73,6 +73,18 @@ const lesson: Lesson = {
       heading: "Step 3: Change something and watch it go live",
       blocks: [
         {
+          t: "explainer",
+          explainer: "auto-deploy",
+          title: "Change, commit, live: how your site now updates itself",
+          steps: [
+            "You change one price in `services.html`, on GitHub or on your computer first. Nothing on the live site has changed yet.",
+            "You **commit** the change with a short note. GitHub saves it as a new version in the **repository**, next to every older one.",
+            "Cloudflare is connected to that repository. It notices the new commit and builds the site again, on its own.",
+            "Usually within a minute, the live site shows the new price. You never copied a file by hand.",
+            "Made a mistake? Every version is kept, so you can roll back to the last good one from Cloudflare's Deployments list.",
+          ],
+        },
+        {
           t: "steps",
           items: [
             { title: "Small change, right on GitHub", detail: "In your repository, open the `site` folder and click `services.html`, then the **pencil icon** (Edit this file). Change one price. Click **Commit changes…**, type a note like “Update corporate gown price” and confirm." },
@@ -159,6 +171,18 @@ const lesson: Lesson = {
           also: ["SSL"],
           like: "a sealed envelope instead of a postcard: the postman carries it, but nobody on the way can read it.",
           meaning: "The secure version of a web address, shown by the **padlock** in the browser. Cloudflare switches it on for free once the domain is attached. You may also hear it called **SSL**.",
+        },
+        {
+          t: "explainer",
+          explainer: "web-request",
+          title: "What happens in the second after someone types Bisi's web address",
+          steps: [
+            "A customer types **stitchesbybisi.com.ng**. Their browser doesn't know where that is yet: a domain is a name, not a location.",
+            "The browser asks **DNS**, the internet's phone book. Bisi's **DNS records** say which address the name points to: Cloudflare's.",
+            "Now it asks the hosting for the page, over **HTTPS**. The padlock means nobody along the way can read or change what's sent.",
+            "The hosting sends back the files: the page, its styles and its photos. Copies are kept around the world, so a nearby one answers.",
+            "The browser puts the files together and the site appears, usually in a second or two. All of this happens on every visit.",
+          ],
         },
         {
           t: "define",

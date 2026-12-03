@@ -3,6 +3,7 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
+import { FREE_START } from "@/lib/free-start";
 import { btn, size } from "./ui";
 
 // Supabase keeps the session in an "sb-<project>-auth-token" cookie (split into .0, .1… when long).
@@ -44,10 +45,13 @@ export function HeaderAuth({ stacked = false }: { stacked?: boolean }) {
       Sign in
     </Link>
   );
-  // Phones: the main action first. Desktop: quiet Sign in, then the orange button at the end.
+  // Phones: the main action first, then the free start. Desktop: quiet Sign in, then the orange button at the end.
   return stacked ? (
     <>
       {enroll}
+      <Link href={FREE_START} className={`${btn.secondary} ${size.lg} ${wide}`}>
+        Start for free
+      </Link>
       {signIn}
     </>
   ) : (

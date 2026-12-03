@@ -99,6 +99,18 @@ const lesson: Lesson = {
           like: "a filing clerk who checks your ID and hands you only your own file, whatever you ask for.",
           meaning: "Rules stored **inside the database** that decide which rows each person may read or change, for example “a customer can only read measurements where customer_id is her own.” In Supabase you switch **RLS** on for every table and write the rules, which Supabase calls **policies**.",
         },
+        {
+          t: "explainer",
+          explainer: "login-rls",
+          title: "How the database shows each customer only their own orders",
+          steps: [
+            "Ada signs in to Bisi's customer portal with her email and password. That's **authentication**: proving who she is.",
+            "Her phone asks the **database** for orders, and the request carries proof that it's Ada asking.",
+            "**Row Level Security** checks every **row** in the orders table. Only the rows with Ada as the owner are allowed through.",
+            "Ada sees her two orders and nothing else. That's **authorisation**: deciding what she's allowed to see.",
+            "If someone edits the request to ask for everyone's orders, the database itself refuses. The rule lives with the data, not in the page.",
+          ],
+        },
         { t: "figure", figure: { diagram: "rls", caption: "Same table, different views: each user only ever gets their own rows." } },
         {
           t: "sketch",

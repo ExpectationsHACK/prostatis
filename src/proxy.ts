@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { supabaseConfigured, supabasePublishableKey, supabaseUrl } from "@/lib/supabase/env";
 
-const MEMBER_PATHS = ["/dashboard", "/learn", "/checkout", "/welcome", "/admin"];
+const MEMBER_PATHS = ["/dashboard", "/learn", "/checkout", "/welcome", "/start", "/admin"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -50,6 +50,7 @@ export const config = {
     "/learn/:path*",
     "/checkout/:path*",
     "/welcome",
+    "/start",
     "/admin/:path*",
     "/login",
     "/signup",

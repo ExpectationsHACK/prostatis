@@ -45,6 +45,18 @@ const lesson: Lesson = {
       heading: "Automation 1: Website enquiry → sheet → owner alert",
       blocks: [
         {
+          t: "explainer",
+          explainer: "automation-flow",
+          title: "What an automation does with one website enquiry",
+          steps: [
+            "A customer sends an enquiry on Bisi's website. That's the **trigger** that starts the automation in Make.",
+            "The first **module** adds the enquiry as a new row in Bisi's Google Sheet.",
+            "The next module emails Bisi through Gmail, so she sees the enquiry straight away.",
+            "Each module that runs counts as one **operation**. This enquiry used three; the free plan includes a monthly allowance.",
+            "It runs the same way for every enquiry, day or night, without anyone copying and pasting.",
+          ],
+        },
+        {
           t: "sketch",
           sketch: { layout: "flow", nodes: [{ draw: "envelope", label: "website form sent" }, { draw: "plug", label: "Make's webhook receives it" }, { draw: "sheet", label: "row added to Enquiries" }, { draw: "bell", label: "Bisi's phone pings", hot: true }] },
           caption: "The first automation: the website form sends the enquiry to Make's private address, Make adds a row to Bisi's sheet and alerts her phone, all within seconds, day or night.",

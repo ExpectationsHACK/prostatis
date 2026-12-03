@@ -75,7 +75,7 @@ export function TaskCheck({ slug, day, done: items, confirmed: savedBefore, cele
       )}
       {error && <p className="mt-3 font-mono text-[13px] text-danger" role="alert">{error}</p>}
       {result && (result.completed || result.levelUp || result.newBadges.length > 0) && (
-        <Celebrate title={result.completed ? (celebrate?.title ?? "Lesson complete!") : "Mission done!"} proved={result.completed ? celebrate?.proved : undefined} xp={result.xpGained} levelUp={result.levelUp} badges={result.newBadges} />
+        <Celebrate title={result.completed ? (celebrate?.title ?? "Lesson complete!") : "Mission done!"} proved={result.completed ? celebrate?.proved : undefined} xp={result.xpGained} levelUp={result.levelUp} badges={result.newBadges} free={result.completed ? result.free : undefined} />
       )}
     </div>
   );

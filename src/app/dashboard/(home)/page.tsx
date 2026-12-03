@@ -1,13 +1,22 @@
 import { redirect } from "next/navigation";
+import { whatsappInvite } from "@/lib/community";
 import { dashboardContext } from "@/lib/dashboard";
+import { START_PATH } from "@/lib/free-course";
 import { getStore, loadLearnerState } from "@/lib/learning/store";
 import { hasAccess } from "@/lib/membership";
+import { visitorCurrency } from "@/lib/server/currency";
+import { FreeHome } from "./free-home";
 import { DashboardHome, WEEKS } from "./view";
 
 export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ password?: string }> }) {
   const { user, sub } = await dashboardContext();
   if (!user) redirect("/login?next=/dashboard");
-  if (!hasAccess(sub)) redirect("/dashboard/billing");
+  if (!hasAccess(sub)) {
+    // Not enrolled: the free lessons, once the community step is done.
+    if (!user.joined) redirect(START_PATH);
+    const [state, currency] = await Promise.all([loadLearnerState(user.id), visitorCurrency()]);
+    return <FreeHome name={user.name} state={state} currency={currency} whatsapp={whatsappInvite} />;
+  }
   const sp = await searchParams;
 
   // The heatmap covers 13 weeks, so only that much XP history is read.

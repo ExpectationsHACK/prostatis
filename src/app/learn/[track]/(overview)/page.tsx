@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ArrowRight, Award, Check, PlayCircle } from "lucide-react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { LessonThumb } from "@/components/art/lesson-thumb";
 import { BadgeShelf } from "@/components/learn/badges";
 import { LearnerStats } from "@/components/learn/stats";
 import { btn, size } from "@/components/ui";
 import { getLesson, milestones } from "@/content/lessons";
 
+import { FREE_SLUG } from "@/lib/free-course";
 import { learnerTrack, requireLearner, slugOf, trackSlugs } from "@/lib/learning/access";
 import { badges, trackProgress, XP } from "@/lib/learning/engine";
 import { getStore } from "@/lib/learning/store";
@@ -19,6 +20,8 @@ export async function generateMetadata({ params }: { params: Promise<{ track: st
 
 export default async function TrackHome({ params }: { params: Promise<{ track: string }> }) {
   const { track: slug } = await params;
+  // The free lessons' overview is the free student's dashboard.
+  if (slug === FREE_SLUG) redirect("/dashboard");
   const learner = await requireLearner(`/learn/${slug}`);
   const track = learnerTrack(learner, slug);
   if (!track) notFound();

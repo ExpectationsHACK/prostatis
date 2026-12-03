@@ -2,7 +2,7 @@ import "server-only";
 import { getMySubscription, type Subscription } from "@/lib/membership";
 import { createClient, getCurrentUser } from "@/lib/supabase/server";
 
-export type DashUser = { id: string; name: string; email: string; whatsapp: string };
+export type DashUser = { id: string; name: string; email: string; whatsapp: string; joined: boolean };
 
 /**
  * The student's name as it should appear across the app. The profile (which an admin can

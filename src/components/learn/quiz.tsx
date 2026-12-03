@@ -164,6 +164,7 @@ export function Quiz({
           xp={result.xpGained}
           levelUp={result.levelUp}
           badges={result.newBadges}
+          free={result.completed ? result.free : undefined}
         />
       )}
     </div>

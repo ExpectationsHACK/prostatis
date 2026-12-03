@@ -6,7 +6,7 @@ import { after } from "next/server";
  * lessons, passed finals. Sent to PostHog's capture API after the response, keyed by account
  * id (the same id the browser uses after sign-in). Off without NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN.
  */
-export type ProductEvent = "payment_succeeded" | "lesson_completed" | "final_passed";
+export type ProductEvent = "payment_succeeded" | "lesson_completed" | "final_passed" | "community_joined" | "free_lessons_completed";
 
 export function productEvent(userId: string, event: ProductEvent, properties: Record<string, string | number | boolean> = {}) {
   const token = process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN;

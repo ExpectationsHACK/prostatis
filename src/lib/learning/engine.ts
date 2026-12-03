@@ -145,9 +145,10 @@ export type DayStatus = "done" | "open";
 /**
  * Every lesson in a track is open from the start, so a member can skip around or skip what
  * doesn't interest them. Lessons shared between tracks count wherever they were finished.
- * The final (and so the certificate) still needs every lesson complete.
+ * The final (and so the certificate) still needs every lesson complete. Also used for the free
+ * course, which has modules but no weeks or final.
  */
-export function trackProgress(track: Track, state: LearnerState) {
+export function trackProgress(track: Pick<Track, "modules">, state: LearnerState) {
   const days = track.modules.map((m) => {
     const status: DayStatus = state.lessons[m.lesson]?.completed_at ? "done" : "open";
     return { module: m, status };

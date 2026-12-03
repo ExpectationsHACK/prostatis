@@ -1,7 +1,8 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Gift } from "lucide-react";
 import Link from "next/link";
 import { LiveSite } from "@/components/art/live-site";
 import { btn, size } from "@/components/ui";
+import { FREE_COUNT, FREE_START } from "@/lib/free-start";
 import { site } from "@/lib/site";
 
 export function Hero() {
@@ -23,10 +24,11 @@ export function Hero() {
             <Link href="/#tracks" className={`${btn.primary} ${size.lg}`}>
               Enroll Now <ArrowRight className="size-4" aria-hidden />
             </Link>
-            <Link href="/tracks/fast-track" className={`${btn.secondary} ${size.lg}`}>
-              Start Learning
+            <Link href={FREE_START} className={`${btn.secondary} ${size.lg}`}>
+              <Gift className="size-4" aria-hidden /> Start for free
             </Link>
           </div>
+          <p className="mt-3 text-[13.5px] text-muted">{FREE_COUNT} free lessons to start. No card needed.</p>
         </div>
 
         {/* What you'll build: a fanned stack of three working website mock-ups */}

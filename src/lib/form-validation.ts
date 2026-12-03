@@ -25,9 +25,23 @@ export function validateSignup(v: { name: string; email: string; password: strin
   const pw = checkNewPassword(v.password);
   if (pw) f.password = pw;
   // Optional, but if given it must be a real number: we use it to add members to the community.
-  const digits = v.whatsapp.replace(/\D/g, "");
-  if (v.whatsapp && (digits.length < 10 || digits.length > 15)) f.whatsapp = "Enter a full phone number, like 0803 123 4567, or leave it empty.";
+  const wa = checkWhatsapp(v.whatsapp);
+  if (wa) f.whatsapp = wa;
   return f;
+}
+
+/** An optional WhatsApp number: empty is fine, anything else must be a full phone number. */
+export function checkWhatsapp(raw: string): string | undefined {
+  const digits = raw.replace(/\D/g, "");
+  if (raw && (digits.length < 10 || digits.length > 15)) return "Enter a full phone number, like 0803 123 4567, or leave it empty.";
+}
+
+/** A Nigerian local number (0803…) becomes +234803…; other numbers keep their digits and a leading +. */
+export function normaliseWhatsapp(raw: string) {
+  const digits = raw.replace(/[^\d+]/g, "");
+  if (/^0\d{10}$/.test(digits)) return "+234" + digits.slice(1);
+  if (/^234\d{10}$/.test(digits)) return "+" + digits;
+  return digits;
 }
 
 export function validateNewPassword(password: string, confirm: string): FieldErrors {

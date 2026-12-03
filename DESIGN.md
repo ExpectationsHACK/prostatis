@@ -43,6 +43,10 @@ Section rhythm: paper and `sunk` alternate, with ink hairlines between; two dark
 - The mark: an isometric box drawn as one unbroken line that reads as an "S" (for Stynark), with two dashes on the front face. Transparent background, ink line (it takes the text colour, so it can go white on dark panels). Geometry lives in one place, `src/lib/logo.ts`, used by `LogoMark` (`src/components/brand.tsx`), `Mark` (`src/lib/og-mark.tsx`: share images, certificates, Apple icon) and `scripts/brand-assets.mjs`, which regenerates `public/brand/*` (SVG + transparent PNGs), the adaptive `src/app/icon.svg` favicon (white on dark tabs) and `src/app/favicon.ico`.
 - The wordmark: **Stynark** in Archivo (`Wordmark`); the company line "by Stynark" sits under it in the footer and on share images and certificates.
 
+## Animated explainers (lessons)
+
+Ideas that are hard to picture (DNS, webhooks, Row Level Security, crawling) get an animated explainer: technical objects (browser windows, servers, databases, files, keys, packets) drawn in the site's ink style on a 480×320 scene, played as 4–6 numbered steps with a caption each. Lines draw themselves, packets travel along them, and only the current step moves. It plays only on screen, pauses off screen, and never moves under reduced motion (the learner steps through by hand). See `src/components/explainers/`.
+
 ## Illustrations: every thumbnail is animated
 
 All art is coded, drawn on a fixed 320×200 `Artboard` scaled to the card, and **plays only while on screen** (`.is-live`) and **never under reduced motion** (the base styles are the finished frame).

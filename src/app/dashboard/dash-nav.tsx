@@ -8,9 +8,10 @@ type Item = { href: string; label: string; icon: LucideIcon; external?: boolean;
 
 function items(whatsapp: string): Item[] {
   return [
-    { href: "/dashboard", label: "Home", icon: House, memberOnly: true },
+    // Home is everyone's: members see their track, free students their free lessons.
+    { href: "/dashboard", label: "Home", icon: House },
     { href: "/learn", label: "My course", icon: GraduationCap, memberOnly: true },
-    ...(whatsapp ? [{ href: whatsapp, label: "Community", icon: MessageCircle, external: true, memberOnly: true }] : []),
+    ...(whatsapp ? [{ href: whatsapp, label: "Community", icon: MessageCircle, external: true }] : []),
     { href: "/tools", label: "Free tools", icon: Wrench },
     { href: "/blog", label: "Blog", icon: Newspaper, desktopOnly: true },
     { href: "/dashboard/billing", label: "Billing", icon: CreditCard },

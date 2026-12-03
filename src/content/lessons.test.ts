@@ -1,10 +1,12 @@
 import { describe, expect, it, vi } from "vitest";
 import type { Lesson, LessonBlock } from "./types";
+import { EXPLAINER_STEPS } from "@/components/explainers/kinds";
 
 vi.mock("server-only", () => ({}));
 
 const { lessons } = await import("./lessons");
 const { fastTrack, mainTrack, tracks } = await import("@/lib/curriculum");
+const { freeCourse, bridgeTarget, FREE_COUNT } = await import("@/lib/free-course");
 const { getTool } = await import("@/lib/tools");
 const { finalQuestions } = await import("@/lib/learning/engine");
 const { jargon } = await import("./jargon");
@@ -21,9 +23,23 @@ describe("course content", () => {
     for (const t of tracks) expect(t.modules.map((m) => m.day)).toEqual(t.modules.map((_, i) => i + 1));
   });
 
-  it("uses every lesson in at least one track", () => {
-    const used = new Set(tracks.flatMap((t) => t.modules.map((m) => m.lesson)));
+  it("uses every lesson in at least one track or the free course", () => {
+    const used = new Set([...tracks, freeCourse].flatMap((t) => t.modules.map((m) => m.lesson)));
     for (const l of all) expect(used.has(l.id), l.id).toBe(true);
+  });
+
+  // The free course: three lessons of its own, before any track, each ending on a real paid lesson.
+  const freeIds = new Set(freeCourse.modules.map((m) => m.lesson));
+  it("has three free lessons, none of them part of a paid track, each bridging to a real paid lesson", () => {
+    expect(freeCourse.modules.map((m) => m.day)).toEqual([1, 2, 3]);
+    expect(FREE_COUNT, "button copy says how many free lessons there are").toBe(freeCourse.modules.length);
+    for (const m of freeCourse.modules) {
+      expect(lessons[m.lesson], m.lesson).toBeDefined();
+      for (const t of tracks) expect(t.modules.some((x) => x.lesson === m.lesson), `${m.lesson} is in ${t.id}`).toBe(false);
+      expect(bridgeTarget(m.bridge), `${m.lesson} bridge → ${m.bridge.lesson}`).not.toBeNull();
+      expect(m.bridge.text.length).toBeGreaterThan(80);
+      expect(m.promise.length).toBeGreaterThan(30);
+    }
   });
 
   it.each(all.map((l) => [l.id, l] as const))("%s is complete and well-formed", (_, l) => {
@@ -45,6 +61,13 @@ describe("course content", () => {
     for (const b of blocksOf(l)) {
       if (b.t === "tool") expect(getTool(b.slug), `${l.id} → ${b.slug}`).toBeDefined();
       if (b.t === "figure" && "tool" in b.figure) expect(getTool(b.figure.tool), `${l.id} fig → ${b.figure.tool}`).toBeDefined();
+      // An animated explainer has one caption per step of its drawing, each a real sentence.
+      if (b.t === "explainer") {
+        expect(EXPLAINER_STEPS[b.explainer], `${l.id} explainer ${b.explainer}`).toBeDefined();
+        expect(b.steps.length, `${l.id} explainer ${b.explainer} captions`).toBe(EXPLAINER_STEPS[b.explainer]);
+        for (const st of b.steps) expect(st.length, `${l.id} explainer caption`).toBeGreaterThan(30);
+        expect(b.title.length).toBeGreaterThan(15);
+      }
     }
   });
 
@@ -151,6 +174,11 @@ describe("course content", () => {
       expect(q.aim, `"${q.q}" needs an aim`).toBeTruthy();
       if (q.aim === "core" || q.aim === "client-work") continue;
       expect(lessons[q.aim!], `"${q.q}" aims at unknown lesson ${q.aim}`).toBeDefined();
+      // Free lessons come before every track, so any track lesson is "later" for them.
+      if (freeIds.has(l.id)) {
+        expect(tracks.some((t) => dayIn(t, q.aim!)), `"${q.q}": ${q.aim} isn't in a track`).toBe(true);
+        continue;
+      }
       const both = tracks.filter((t) => dayIn(t, l.id) && dayIn(t, q.aim!));
       expect(both.length, `"${q.q}": ${q.aim} isn't in a track with ${l.id}`).toBeGreaterThan(0);
       for (const t of both) expect(dayIn(t, q.aim!)!, `"${q.q}": ${q.aim} must come after ${l.id} in ${t.id}`).toBeGreaterThan(dayIn(t, l.id)!);
@@ -203,6 +231,7 @@ describe("course content", () => {
             out.push({ where: at, text: [...labels, b.caption].join(" | ") });
             break;
           }
+          case "explainer": out.push({ where: at, text: [b.title, ...b.steps].join(" | ") }); break;
           // Prompts and code are written for the AI, not the learner.
           case "prompt": case "code": break;
         }
@@ -222,7 +251,7 @@ describe("course content", () => {
     expect(missing).toEqual([]);
   });
 
-  it.each(tracks.map((t) => [t.id, t] as const))("%s explains every technical word before using it", (_, t) => {
+  it.each([...tracks, { id: "free", modules: freeCourse.modules }].map((t) => [t.id, t] as const))("%s explains every technical word before using it", (_, t) => {
     const known = new Set<string>();
     const problems: string[] = [];
     for (const m of t.modules) {

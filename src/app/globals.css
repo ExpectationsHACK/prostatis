@@ -456,3 +456,86 @@ textarea {
    On slow phones this took seconds off the first paint of the homepage. */
 .art-board { content-visibility: auto; }
 .art-canvas { contain: layout paint; }
+
+/* ---------- Lesson explainers (components/explainers) ----------
+   An animated explainer is one drawn scene that plays through numbered steps. The player sets
+   s-ge-N (every step reached so far) and s-eq-N (the current step) on the stage; each part of
+   the drawing says when it shows: xf-N appears from step N, xu-N shows until step N, xo-N shows
+   only at step N, xd-N draws its line at step N, xr-N runs its loop only at step N. Loops run
+   only while the explainer is on screen and playing (.xp-live); with reduced motion nothing
+   moves and every change is instant. Elements with these classes never carry an SVG transform
+   attribute (the CSS transform would replace it): the drawing positions them with a parent <g>. */
+.xp-stage svg { display: block; width: 100%; height: auto; }
+.xp-stage text { font-family: var(--font-code); }
+.xp-stage .xt { font-family: "Naira", var(--font-geist), system-ui, sans-serif; }
+.xf, .xu, .xo { transition: opacity 0.45s ease, transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); transform-box: fill-box; transform-origin: center; }
+.xf, .xo { opacity: 0; }
+.xf-up { transform: translateY(14px); }
+.xf-down { transform: translateY(-14px); }
+.xf-l { transform: translateX(-18px); }
+.xf-r { transform: translateX(18px); }
+.xf-pop { transform: scale(0.6); }
+.s-ge-0 .xf-0,
+.s-ge-1 .xf-1,
+.s-ge-2 .xf-2,
+.s-ge-3 .xf-3,
+.s-ge-4 .xf-4,
+.s-ge-5 .xf-5,
+.s-ge-6 .xf-6 { opacity: 1; transform: none; }
+.s-ge-0 .xu-0,
+.s-ge-1 .xu-1,
+.s-ge-2 .xu-2,
+.s-ge-3 .xu-3,
+.s-ge-4 .xu-4,
+.s-ge-5 .xu-5,
+.s-ge-6 .xu-6 { opacity: 0; }
+.s-eq-0 .xo-0,
+.s-eq-1 .xo-1,
+.s-eq-2 .xo-2,
+.s-eq-3 .xo-3,
+.s-eq-4 .xo-4,
+.s-eq-5 .xo-5,
+.s-eq-6 .xo-6 { opacity: 1; transform: none; }
+.xd { stroke-dasharray: 1 1; stroke-dashoffset: 1; transition: stroke-dashoffset 0.9s ease; }
+.s-ge-0 .xd-0,
+.s-ge-1 .xd-1,
+.s-ge-2 .xd-2,
+.s-ge-3 .xd-3,
+.s-ge-4 .xd-4,
+.s-ge-5 .xd-5,
+.s-ge-6 .xd-6 { stroke-dashoffset: 0; }
+.xr { animation-play-state: paused !important; }
+.xp-live.s-eq-0 .xr-0,
+.xp-live.s-eq-1 .xr-1,
+.xp-live.s-eq-2 .xr-2,
+.xp-live.s-eq-3 .xr-3,
+.xp-live.s-eq-4 .xr-4,
+.xp-live.s-eq-5 .xr-5,
+.xp-live.s-eq-6 .xr-6 { animation-play-state: running !important; }
+/* Loops. A paused loop shows its first frame, so a still step still reads correctly. */
+.xa-travel { animation: xa-travel var(--t, 1.6s) cubic-bezier(0.45, 0, 0.55, 1) var(--dl, 0s) infinite; }
+@keyframes xa-travel { 0% { transform: translate(0, 0); opacity: 1; } 82% { transform: translate(var(--dx), var(--dy)); opacity: 1; } 100% { transform: translate(var(--dx), var(--dy)); opacity: 0; } }
+.xa-pulse { transform-box: fill-box; transform-origin: center; animation: xa-pulse 1.5s ease-out var(--dl, 0s) infinite; }
+@keyframes xa-pulse { 0% { transform: scale(0.7); opacity: 0.9; } 100% { transform: scale(1.7); opacity: 0; } }
+.xa-blink { animation: xa-blink 1s steps(1) infinite; }
+@keyframes xa-blink { 50% { opacity: 0; } }
+.xa-flow { stroke-dasharray: 6 7; animation: xa-flow 0.8s linear infinite; }
+@keyframes xa-flow { to { stroke-dashoffset: -13; } }
+.xa-spin { transform-box: fill-box; transform-origin: center; animation: xa-spin 1.4s linear infinite; }
+@keyframes xa-spin { to { transform: rotate(360deg); } }
+.xa-bob { animation: xa-bob 1.8s ease-in-out var(--dl, 0s) infinite; }
+@keyframes xa-bob { 50% { transform: translateY(-5px); } }
+.xa-scan { animation: xa-scan var(--t, 1.8s) ease-in-out infinite alternate; }
+@keyframes xa-scan { from { transform: translateY(0); } to { transform: translateY(var(--dy, 40px)); } }
+/* The step timer under the caption. */
+.xp-bar { transform-origin: left; animation: xp-bar var(--ms) linear forwards; }
+@keyframes xp-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .xf, .xu, .xo, .xd { transition: none; }
+  .xp-stage .xr, .xp-bar { animation: none !important; }
+}
+@media print {
+  .xf, .xo { opacity: 1; transform: none; }
+  .xd { stroke-dashoffset: 0; }
+  .xp-controls { display: none; }
+}

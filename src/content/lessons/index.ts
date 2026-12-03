@@ -14,6 +14,9 @@ import deliverGetPaid from "./deliver-get-paid";
 import deployDomain from "./deploy-domain";
 import designBrandKit from "./design-brand-kit";
 import findProspects from "./find-prospects";
+import freeAiAgents from "./free-ai-agents";
+import freeFirstWebsite from "./free-first-website";
+import freeMakeMoney from "./free-make-money";
 import landingPages from "./landing-pages";
 import layoutsWireframesCopy from "./layouts-wireframes-copy";
 import leadMagnetsQualification from "./lead-magnets-qualification";
@@ -60,7 +63,7 @@ function shuffled(lessonId: string, q: Question, i: number): Question {
 
 /** Every written lesson, by id. Server-only: lessons hold the quiz answers. */
 export const lessons: Record<string, Lesson> = Object.fromEntries(
-  [agentsPersonasKb, aiDevSetup, automationsMakeZapierN8n, bookingSystems, buildBusinessSite, capstone, coldOutreach, connectTheSystem, contentSeoAudit, deliverGetPaid, deployDomain, designBrandKit, findProspects, landingPages, layoutsWireframesCopy, leadMagnetsQualification, localSeoGbp, mapWorkflows, monitoringHandover, onlineStorePaystack, packageForClient, portfolioSite, proposalsPricing, responsiveFastAccessible, seoKeywordsOnpage, webAppsAuthDb, whatsappBotsCsAgents].map((l) => [l.id, { ...l, quiz: l.quiz.map((q, i) => shuffled(l.id, q, i)) }]),
+  [agentsPersonasKb, aiDevSetup, automationsMakeZapierN8n, bookingSystems, buildBusinessSite, capstone, coldOutreach, connectTheSystem, contentSeoAudit, deliverGetPaid, deployDomain, designBrandKit, findProspects, freeAiAgents, freeFirstWebsite, freeMakeMoney, landingPages, layoutsWireframesCopy, leadMagnetsQualification, localSeoGbp, mapWorkflows, monitoringHandover, onlineStorePaystack, packageForClient, portfolioSite, proposalsPricing, responsiveFastAccessible, seoKeywordsOnpage, webAppsAuthDb, whatsappBotsCsAgents].map((l) => [l.id, { ...l, quiz: l.quiz.map((q, i) => shuffled(l.id, q, i)) }]),
 );
 
 export function getLesson(id: string): Lesson | undefined {

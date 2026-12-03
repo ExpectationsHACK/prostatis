@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { TrackLessons } from "@/components/track-lessons";
 import { btn, size } from "@/components/ui";
 import { fastTrack, mainTrack, type Track } from "@/lib/curriculum";
+import { FREE_COUNT, FREE_START } from "@/lib/free-start";
 import { plans } from "@/lib/site";
 import { priceLabel } from "@/lib/pricing";
 import { Eyebrow } from "@/components/eyebrow";
@@ -47,6 +48,13 @@ export default async function TrackPage({ params }: { params: Promise<{ track: s
               </Link>
               <span className="text-[13.5px] text-muted">One-time payment · lifetime access · self-paced</span>
             </div>
+            <p className="mt-4 text-[14.5px] text-ink">
+              Not sure yet?{" "}
+              <Link href={FREE_START} className="font-bold underline decoration-brand decoration-2 underline-offset-4">
+                Start with {FREE_COUNT} free lessons
+              </Link>
+              , no card needed.
+            </p>
           </div>
           <div className="ink-block bg-card p-6">
             <p className="label text-brand-text">What you&apos;ll walk away with</p>

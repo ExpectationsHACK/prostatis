@@ -26,6 +26,18 @@ const lesson: Lesson = {
           meaning: "Google's programs visit pages (**crawl**), store what each page is about (**index**), then rank the indexed pages for each search. A page that isn't indexed can't appear at all.",
         },
         {
+          t: "explainer",
+          explainer: "crawl-index-rank",
+          title: "How a page gets from Bisi's website into Google's results",
+          steps: [
+            "Google's robot visits Bisi's home page and follows its links to the other pages. That's the **crawl**.",
+            "It reads each page: the words, the headings and what the photos show, to work out what the page is about.",
+            "What it learns is filed in Google's **index**, a huge catalogue of pages sorted by what they're about.",
+            "Someone searches for “tailor in Yaba”. Google doesn't look through the whole web there and then; it looks in its index.",
+            "It ranks the pages that best answer the search. Clear words, a fast site and real business details help Bisi's page climb. That's what **SEO** is for.",
+          ],
+        },
+        {
           t: "sketch",
           sketch: { layout: "flow", nodes: [{ draw: "robot", label: "Google's messenger visits" }, { draw: "book", label: "writes it in the register" }, { draw: "search", label: "a customer searches" }, { draw: "shop", label: "the best matches shown", hot: true }], arrows: ["crawl", "index", "rank"] },
           caption: "How a page reaches a customer on Google: the messenger visits and reads the page, writes it into the register, and when someone searches, the best-matching pages are shown first.",

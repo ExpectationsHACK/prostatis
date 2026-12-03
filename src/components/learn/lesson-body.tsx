@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { LessonDiagram } from "@/components/art/lesson-diagram";
 import { SketchIcon, SketchView } from "@/components/art/sketch";
+import { Explainer } from "@/components/explainers";
 import { ProductThumb } from "@/components/art/product-thumb";
 import { ToolThumb } from "@/components/art/tool-thumb";
 import type { Tone } from "@/components/cover";
@@ -185,6 +186,8 @@ function Block({ b, i, lessonId, track }: { b: LessonBlock; i: number; lessonId:
     }
     case "sketch":
       return <SketchView sketch={b.sketch} caption={b.caption} />;
+    case "explainer":
+      return <Explainer kind={b.explainer} title={b.title} steps={b.steps} />;
     case "builder":
       return <BuilderSteps title={b.title} paths={{ antigravity: b.antigravity, "claude-code": b.claudeCode, chat: b.chat }} />;
     case "win":

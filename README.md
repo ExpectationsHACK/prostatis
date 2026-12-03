@@ -1,8 +1,8 @@
 # Stynark by Stynark
 
-Global platform that teaches website building with AI, plus web solutions, SEO, automation, lead generation and AI agents. Two one-time tracks — **Fast Track** (14 lessons, $27, or ₦23,500 in Nigeria) and **Main Track** (26 lessons, $44, or ₦46,500 in Nigeria), self-paced with lifetime access — a WhatsApp community, and 50 free public tools.
+Global platform that teaches website building with AI, plus web solutions, SEO, automation, lead generation and AI agents. Two one-time tracks — **Fast Track** (14 lessons, $27, or ₦23,500 in Nigeria) and **Main Track** (26 lessons, $44, or ₦46,500 in Nigeria), self-paced with lifetime access — 3 free lessons after sign-up (once the student joins the WhatsApp community), a WhatsApp community, and 50 free public tools.
 
-**Status:** marketing site; all 50 free tools (+6 bonus) live and tested; Supabase auth; Paystack one-time payments (test/demo); the full written course (27 lessons with illustrations, tasks, resources and quizzes); progress, XP, levels and streaks; final assessments and certificates.
+**Status:** marketing site; all 50 free tools (+6 bonus) live and tested; Supabase auth; Paystack one-time payments (test/demo); the full written course (27 lessons with illustrations, tasks, resources and quizzes) plus 3 free lessons, with every track lesson visible but locked until payment; progress, XP, levels and streaks; final assessments and certificates.
 
 ## How the system fits together
 
