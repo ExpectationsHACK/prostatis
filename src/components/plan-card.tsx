@@ -82,7 +82,7 @@ export function PlanCard({ plan, show, badge, compact = false }: { plan: Plan; s
       <div className={(compact ? "mx-4 mt-2 pt-2.5 sm:mx-6" : "mx-6 mt-6 pt-5") + " grid grid-cols-3 gap-2 border-t-2 border-dashed border-line"}>
         {[
           [Award, "Verified certificate"],
-          [MessageCircle, "WhatsApp community"],
+          [MessageCircle, "Community help on every lesson"],
           [Wrench, "50 free tools"],
         ].map(([Icon, l]) => {
           const I = Icon as typeof Award;

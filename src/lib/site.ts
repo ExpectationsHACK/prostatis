@@ -48,7 +48,7 @@ export const plans = [
       "Your website package, your price list and a proposal, plus 10 pitches sent to real businesses",
       "The handover and get-paid steps to deliver a project and collect every payment",
       "A verified certificate when you pass the final assessment: download it, get it by email, share a public proof link",
-      "WhatsApp community access",
+      "The WhatsApp community, for questions on any lesson in the track",
     ],
   },
   {
@@ -70,7 +70,7 @@ export const plans = [
       "Proposals and pricing for the full package, including monthly retainers",
       "A complete client project: website, SEO, automation and an AI agent, delivered and paid",
       "A verified certificate when you pass the final assessment: download it, get it by email, share a public proof link",
-      "Weekly build reviews and the WhatsApp community",
+      "Weekly build reviews, and the WhatsApp community for questions on any lesson",
     ],
   },
 ] as const;

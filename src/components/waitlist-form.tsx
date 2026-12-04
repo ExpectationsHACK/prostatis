@@ -35,7 +35,7 @@ export function SubscribeForm({ source = "homepage", buttonLabel = "Subscribe" }
           You're subscribed
         </p>
         <p className="mt-1.5 text-[15px] text-muted">
-          We'll email you new free tools and launch news. Want the full curriculum and the WhatsApp community?
+          We'll email you new free tools and launch news. Want the full curriculum?
         </p>
         <div className="mt-4 flex flex-wrap gap-2">
           <Link href="/#tracks" className={`${btn.primary} ${size.md}`}>

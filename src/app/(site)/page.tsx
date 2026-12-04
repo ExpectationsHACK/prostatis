@@ -24,7 +24,7 @@ const websiteKinds: { kind: SiteKind; title: string; body: string; day: number }
 ];
 
 const steps: { step: Step; title: string; body: string }[] = [
-  { step: "enroll", title: "Enroll today, start today", body: "Pay once by card, from anywhere in the world. Your lessons, dashboard and WhatsApp community unlock the moment you make payment." },
+  { step: "enroll", title: "Enroll today, start today", body: "Pay once by card, from anywhere in the world. Every lesson in your track unlocks the moment you pay, and you can ask about any of them in the WhatsApp community." },
   { step: "build", title: "Build a real website in every lesson", body: "Short, practical lessons. Learn to use AI to write code, ship a real web page, online store, booking system or e-commerce site, and host it on the internet with free tools." },
   { step: "pitch", title: "Pitch and sell to businesses that need your services", body: "A ready-to-use proposal template, pricing calculator and message scripts to reach small and large businesses. You'll know what to charge and exactly what to say." },
   { step: "paid", title: "Get certified", body: "Go through the course properly, deliver your projects, then pass the final assessment for a verified certificate you can show every future client." },
